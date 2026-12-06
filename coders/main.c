@@ -1,4 +1,4 @@
-#include "coders.h"
+#include "codex.h"
 
 int main(int ac, char **av)
 {
@@ -13,4 +13,5 @@ int main(int ac, char **av)
 	status = check_args(av, info);
     if (status)
         return (free(info), status);
+    free_info(info);
 }

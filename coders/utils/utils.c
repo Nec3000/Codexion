@@ -1,4 +1,13 @@
-#include "../coders.h"
+#include "../codex.h"
+
+void	free_info(t_info *info)
+{
+	if (info->coders)
+		free(info->coders);
+	if (info->donglers)
+		free(info->donglers);
+	free(info);
+}
 
 void	*ft_calloc(size_t n)
 {
