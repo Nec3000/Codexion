@@ -21,13 +21,13 @@ typedef struct s_dongler
 	long long		cooldown;
 	pthread_mutex_t	lock;
 }	t_dongler;
-
+//Note: max id is 200, so a u-char is enough
 typedef struct s_coder
 {
-	int				id;
+	unsigned char	id;
 	pthread_t		pth_id;
 	t_info			*info;
-	long long		time_waiting;
+	long long		last_compile_start;
 }   t_coder;
 
 typedef struct s_info
@@ -35,6 +35,7 @@ typedef struct s_info
 	t_coder         		*coders;
 	t_dongler		 		*donglers;
 	pthread_mutex_t			*printer;
+	unsigned char			who_burnout;
 	long long				start_time;
 	int     				number_of_coders;
 	int     				time_to_burnout;

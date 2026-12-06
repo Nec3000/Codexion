@@ -3,10 +3,8 @@
 int	fill_info(t_info *info, int *parsed)
 {
 	info->coders = malloc(parsed[0] * sizeof(t_coder));
-	if (!info->coders)
-		return (free_info(info), EC_MEM_RES_ERR);
 	info->donglers = malloc(parsed[0] * sizeof(t_dongler));
-	if (!info->donglers)
+	if (!info->donglers || !info->coders)
 		return (free_info(info), EC_MEM_RES_ERR);
 	info->number_of_coders = parsed[0];
 	info->time_to_burnout = parsed[1];
