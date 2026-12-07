@@ -10,6 +10,16 @@
 
 # define MAX_CODERS 200
 
+# define COMPILE 1
+# define DEBUG 2
+# define REFACTOR 3
+
+# define COMPILE_LOG "%lld %hhu is compiling"
+# define DEBUG_LOG "%lld %hhu is debugging"
+# define REFACTOR_LOG "%lld %hhu is refactoring"
+# define DONGLE_LOG "%lld %hhu has taken a dongle"
+# define BURNOUT_LOG "%lld %hhu has burned out"
+
 # define EC_INCORRECT_AMOUNT_ARGS 1
 # define EC_MEM_RES_ERR 2
 # define EC_PARSE 3
@@ -26,16 +36,18 @@ typedef struct s_coder
 {
 	unsigned char	id;
 	pthread_t		pth_id;
-	t_info			*info;
+	t_store			*store;
 	long long		last_compile_start;
 }   t_coder;
 
-typedef struct s_info
+typedef struct s_store
 {
 	t_coder         		*coders;
 	t_dongler		 		*donglers;
-	pthread_mutex_t			*printer;
+	pthread_mutex_t			printer;
+	pthread_mutex_t			finish_info;
 	unsigned char			who_burnout;
+	unsigned char			n_finished;
 	long long				start_time;
 	int     				number_of_coders;
 	int     				time_to_burnout;
@@ -45,11 +57,13 @@ typedef struct s_info
 	int     				number_of_compiles_required;
 	int     				dongle_cooldown;
 	char    				*scheduler;
-}   t_info;
+}   t_store;
 
+void		print_log(t_coder *coder, char *msg);
+int			is_sim_finished(t_store *store);
 long long	get_time_in_ms(void);
-void		free_info(t_info *info);
-int			check_args(char **av, t_info *info);
+void		free_store(t_store *store);
+int			check_args(char **av, t_store *store);
 void		*ft_calloc(size_t n);
 int			print_parse_err();
 int			print_max_coders_err(int n);

@@ -1,34 +1,34 @@
 #include "../codex.h"
 
-void    launch_threads(t_info *info)
+void    launch_threads(t_store *store)
 {
     int i;
 
     i = 0;
-    while (i < info->number_of_coders)
+    while (i < store->number_of_coders)
 	{
-        pthread_create(&info->coders[i].pth_id, NULL, NULL, &info->coders[i]);
+        pthread_create(&store->coders[i].pth_id, NULL, NULL, &store->coders[i]);
 		i++;
 	}
 }
 
-void	join_threads(t_info *info)
+void	join_threads(t_store *store)
 {
 	int	i;
 
 	i = 0;
-	while (i < info->number_of_coders)
-		pthread_join(info->coders[i++].pth_id, NULL);
+	while (i < store->number_of_coders)
+		pthread_join(store->coders[i++].pth_id, NULL);
 }
 
-int	init_coders(t_info	*info)
+int	init_coders(t_store	*store)
 {
 	int	i;
 
 	i = 0;
-	while (i < info->number_of_coders)
+	while (i < store->number_of_coders)
 	{
-		info->coders[i].id = i + 1;
-		info->coders[i].info = info;
+		store->coders[i].id = i + 1;
+		store->coders[i].store = store;
 	}
 }

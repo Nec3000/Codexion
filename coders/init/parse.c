@@ -1,22 +1,22 @@
 #include "../codex.h"
 
-int	fill_info(t_info *info, int *parsed)
+int	fill_store(t_store *store, int *parsed)
 {
-	info->coders = malloc(parsed[0] * sizeof(t_coder));
-	info->donglers = malloc(parsed[0] * sizeof(t_dongler));
-	if (!info->donglers || !info->coders)
-		return (free_info(info), EC_MEM_RES_ERR);
-	info->number_of_coders = parsed[0];
-	info->time_to_burnout = parsed[1];
-	info->time_to_compile = parsed[2];
-	info->time_to_debug = parsed[3];
-	info->time_to_refactor = parsed[4];
-	info->number_of_compiles_required = parsed[5];
-	info->dongle_cooldown = parsed[6];
+	store->coders = malloc(parsed[0] * sizeof(t_coder));
+	store->donglers = malloc(parsed[0] * sizeof(t_dongler));
+	if (!store->donglers || !store->coders)
+		return (free_store(store), EC_MEM_RES_ERR);
+	store->number_of_coders = parsed[0];
+	store->time_to_burnout = parsed[1];
+	store->time_to_compile = parsed[2];
+	store->time_to_debug = parsed[3];
+	store->time_to_refactor = parsed[4];
+	store->number_of_compiles_required = parsed[5];
+	store->dongle_cooldown = parsed[6];
 	return (0);
 }
 
-int check_args(char **av, t_info *info)
+int check_args(char **av, t_store *store)
 {
     int checked;
     int	parsed[7];
@@ -33,6 +33,6 @@ int check_args(char **av, t_info *info)
     }
 	if (strcmp(av[checked], "fifo") && strcmp(av[checked], "edf"))
 		return (print_scheduler_err(av[checked]));
-	info->scheduler = av[checked];
-	return (fill_info(info, parsed));
+	store->scheduler = av[checked];
+	return (fill_store(store, parsed));
 }

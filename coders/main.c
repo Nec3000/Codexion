@@ -2,16 +2,16 @@
 
 int main(int ac, char **av)
 {
-    t_info  *info;
+    t_store  *store;
 	int		status;
 
     if (ac != 9)
         return (print_parse_err());
-    info = ft_calloc(sizeof(t_info));
-    if (!info)
+    store = ft_calloc(sizeof(t_store));
+    if (!store)
         return (EC_MEM_RES_ERR);
-	status = check_args(av, info);
+	status = check_args(av, store);
     if (status)
-        return (free(info), status);
-    free_info(info);
+        return (free(store), status);
+    free_store(store);
 }

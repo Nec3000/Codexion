@@ -1,13 +1,13 @@
 #include "../codex.h"
 
-int	init_coders(t_info	*info)
+int	init_coders(t_store	*store)
 {
 	int	i;
 
 	i = 0;
-	while (i < info->number_of_coders)
+	while (i < store->number_of_coders)
 	{
-		info->coders[i].id = i + 1;
-		info->coders[i].info = info;
+		store->coders[i].id = i + 1;
+		store->coders[i].store = store;
 	}
 }
