@@ -20,3 +20,14 @@ void	add_to_queue(t_coder *coder)
 	aux->next = coder;
 	pthread_mutex_unlock(&coder->store->scheduler);
 }
+
+void	manage_fifo(t_coder *coder)
+{
+	unsigned char	id;
+
+	id = coder->id
+	pthread_mutex_lock(&coder->store->scheduler);
+	add_to_fifo(coder);
+	pthread_mutex_lock(&coder->store->scheduler);
+
+}

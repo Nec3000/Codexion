@@ -19,6 +19,22 @@ int	is_sim_finished(t_store *store)
 	return (res);
 }
 
+int	priority(t_coder *c1, t_coder *c2)
+{
+	t_coder	*aux;
+
+	pthread_mutex_lock(&c1->store->scheduler);
+	aux = c1->store->first;
+	while (aux != c1)
+	{
+		if (aux == c2)
+			break;
+		aux = aux->next;
+	}
+	pthread_mutex_unlock(&c2->store->scheduler);
+	return (aux == c1);
+}
+
 void	*ft_calloc(size_t n)
 {
 	void	*p;

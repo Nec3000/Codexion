@@ -68,6 +68,7 @@ typedef struct s_store
 	int     		dongle_cooldown;
 }   t_store;
 
+int	priority(t_coder *c1, t_coder *c2);
 void		print_log(t_coder *coder, char *msg);
 int			is_sim_finished(t_store *store);
 long long	get_time_in_ms(void);
