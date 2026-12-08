@@ -10,6 +10,9 @@
 
 # define MAX_CODERS 200
 
+# define FIFO 1
+# define EDF 2
+
 # define COMPILE 1
 # define DEBUG 2
 # define REFACTOR 3
@@ -35,28 +38,34 @@ typedef struct s_dongler
 typedef struct s_coder
 {
 	unsigned char	id;
-	pthread_t		pth_id;
-	t_store			*store;
+	int				n_compiles;
 	long long		last_compile_start;
+	pthread_t		pth_id;
+	pthread_mutex_t	time_mutex;
+	t_store			*store;
+	t_coder			*next;
 }   t_coder;
 
 typedef struct s_store
 {
-	t_coder         		*coders;
-	t_dongler		 		*donglers;
-	pthread_mutex_t			printer;
-	pthread_mutex_t			finish_info;
-	unsigned char			who_burnout;
-	unsigned char			n_finished;
-	long long				start_time;
-	int     				number_of_coders;
-	int     				time_to_burnout;
-	int     				time_to_compile;
-	int     				time_to_debug;
-	int     				time_to_refactor;
-	int     				number_of_compiles_required;
-	int     				dongle_cooldown;
-	char    				*scheduler;
+	t_coder         *coders;
+	t_coder			*first;
+	t_dongler		*donglers;
+	pthread_cond_t	queue;
+	pthread_mutex_t	printer;
+	pthread_mutex_t	finish_info;
+	pthread_mutex_t	scheduler;
+	unsigned char	n_finished;
+	unsigned char	scheduler_type;
+	unsigned char	is_finished;
+	long long		start_time;
+	int     		number_of_coders;
+	int     		time_to_burnout;
+	int     		time_to_compile;
+	int     		time_to_debug;
+	int     		time_to_refactor;
+	int     		number_of_compiles_required;
+	int     		dongle_cooldown;
 }   t_store;
 
 void		print_log(t_coder *coder, char *msg);

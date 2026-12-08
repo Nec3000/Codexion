@@ -31,8 +31,11 @@ int check_args(char **av, t_store *store)
             return (print_parse_err(av, checked), 0);
         checked++;
     }
-	if (strcmp(av[checked], "fifo") && strcmp(av[checked], "edf"))
+	if (!strcmp(av[checked], "fifo"))
+		store->scheduler_type = FIFO;
+	else if (strcmp(av[checked], "edf"))
+		store->scheduler_type = EDF;
+	else
 		return (print_scheduler_err(av[checked]));
-	store->scheduler = av[checked];
 	return (fill_store(store, parsed));
 }

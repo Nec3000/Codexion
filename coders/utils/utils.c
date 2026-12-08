@@ -14,7 +14,7 @@ int	is_sim_finished(t_store *store)
 	int	res;
 
 	pthread_mutex_lock(&store->finish_info);
-	res = store->n_finished == store->number_of_coders || store->who_burnout;
+	res = store->is_finished;
 	pthread_mutex_unlock(&store->finish_info);
 	return (res);
 }
