@@ -18,5 +18,5 @@ int	print_max_coders_err(int n)
 int	print_scheduler_err(char *s)
 {
 	printf("ERROR. Invalid scheduler, got '%s', valid: 'fifo' or 'edf'", s);
-	return (EC_TOO_MANY_CODERS);
+	return (EC_INVALID_SCHEDULER);
 }

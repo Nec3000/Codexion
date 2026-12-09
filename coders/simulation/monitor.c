@@ -21,36 +21,40 @@ static int	check_burnout(t_store *store)
 	while (i < store->number_of_coders)
 	{
 		pthread_mutex_lock(&store->coders[i].time_mutex);
-		if (t - store->coders[i].last_compile_start < store->time_to_burnout)
+		if (t - store->coders[i].last_compile_start >= store->time_to_burnout)
+		{
+			pthread_mutex_unlock(&store->coders[i].time_mutex);
 			return (i);
+		}
 		pthread_mutex_unlock(&store->coders[i].time_mutex);
 		i++;
 	}
 	return (-1);
 }
 
-void	set_finished(t_store *store)
+static void	end_sim(t_store *store, int b)
 {
+	pthread_mutex_lock(&store->printer);
 	pthread_mutex_lock(&store->finish_info);
+	if (b != -1)
+		printf(BURNOUT_LOG, get_time_passed(store), store->coders[b].id);
 	store->is_finished = 1;
 	pthread_mutex_unlock(&store->finish_info);
+	pthread_mutex_unlock(&store->printer);
+	pthread_cond_broadcast(&store->queue);
 }
 
-void	monitoring(void *arg)
+void	*monitoring(void *arg)
 {
 	t_store *store;
-	int		who_burnout;
+	int		burned;
 
 	store = (t_store *) arg;
 	while (1)
 	{
-		who_burnout = check_burnout(store);
-		if (who_burnout != -1 || is_completed(store))
-		{
-			if (who_burnout == -1)
-				print_log(&store->coders[who_burnout], BURNOUT_LOG);
-			break;
-		}
+		burned = check_burnout(store);
+		if (burned != -1 || is_completed(store))
+			return (end_sim(store, burned), NULL);
 		usleep(500);
 	}
 }

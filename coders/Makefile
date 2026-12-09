@@ -1,12 +1,22 @@
 NAME        = codex
 
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror
+CFLAGS      = -Wall -Wextra -Werror -g
 
 SRCS		= main.c \
 			  init/parse.c \
+			  init/handle_threads.c \
+			  simulation/coder.c \
+			  simulation/dongle_management.c \
+			  simulation/edf_access.c \
+			  simulation/fifo_access.c \
+			  simulation/monitor.c \
+			  simulation/queue_management.c \
 			  utils/errors.c \
 			  utils/utils.c \
+			  utils/printer.c
+
+
 
 
 OBJS        = $(SRCS:.c=.o)

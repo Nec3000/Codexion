@@ -1,23 +1,6 @@
 #include "../codex.h"
 
-void	coding_loop(void *arg)
-{
-	t_coder	*coder;
-
-	coder = (t_coder *) arg;
-	while (!is_sim_finished(coder->store))
-	{
-		if (coder->store->scheduler_type == FIFO)
-			add_to_fifo(coder);
-		else
-			add_to_qeue(coder);
-		action(coder, COMPILE);
-		action(coder, DEBUG);
-		action(coder, REFACTOR);
-	}
-}
-
-void	update_finished(t_coder *coder)
+static void	update_finished(t_coder *coder)
 {
 	coder->n_compiles++;
 	if (coder->n_compiles == coder->store->number_of_compiles_required)
@@ -28,14 +11,20 @@ void	update_finished(t_coder *coder)
 	}
 }
 
-void	action(t_coder *coder, int action)
+static void	update_last_compile(t_coder *coder)
+{
+	pthread_mutex_lock(&coder->time_mutex);
+	coder->last_compile_start = get_time_in_ms();
+	pthread_mutex_unlock(&coder->time_mutex);
+}
+
+static void	action(t_coder *coder, int action)
 {
 	if (is_sim_finished(coder->store))
-
+		return ;
 	if (action == COMPILE)
 	{
-		coder->last_compile_start = get_time_in_ms();
-		take_dongles(coder);
+		update_last_compile(coder);
 		print_log(coder, COMPILE_LOG);
 		usleep(coder->store->time_to_compile * 1000);
 		drop_donglers(coder);
@@ -51,4 +40,19 @@ void	action(t_coder *coder, int action)
 		print_log(coder, REFACTOR_LOG);
 		usleep(coder->store->time_to_refactor * 1000);
 	}
+}
+
+void	*coding_loop(void *arg)
+{
+	t_coder	*coder;
+
+	coder = (t_coder *) arg;
+	while (!is_sim_finished(coder->store))
+	{
+		manage_queue(coder);
+		action(coder, COMPILE);
+		action(coder, DEBUG);
+		action(coder, REFACTOR);
+	}
+	return (NULL);
 }

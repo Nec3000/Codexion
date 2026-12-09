@@ -17,17 +17,21 @@
 # define DEBUG 2
 # define REFACTOR 3
 
-# define COMPILE_LOG "%lld %hhu is compiling"
-# define DEBUG_LOG "%lld %hhu is debugging"
-# define REFACTOR_LOG "%lld %hhu is refactoring"
-# define DONGLE_LOG "%lld %hhu has taken a dongle"
-# define BURNOUT_LOG "%lld %hhu has burned out"
+# define COMPILE_LOG "%lld %hhu is compiling\n"
+# define DEBUG_LOG "%lld %hhu is debugging\n"
+# define REFACTOR_LOG "%lld %hhu is refactoring\n"
+# define DONGLE_LOG "%lld %hhu has taken a dongle\n"
+# define BURNOUT_LOG "%lld %hhu has burned out\n"
 
 # define EC_INCORRECT_AMOUNT_ARGS 1
 # define EC_MEM_RES_ERR 2
 # define EC_PARSE 3
 # define EC_TOO_MANY_CODERS 4
 # define EC_INVALID_SCHEDULER 5
+
+struct	s_coder;
+struct	s_store;
+
 
 typedef struct s_dongler
 {
@@ -42,19 +46,20 @@ typedef struct s_coder
 	long long		last_compile_start;
 	pthread_t		pth_id;
 	pthread_mutex_t	time_mutex;
-	t_store			*store;
-	t_coder			*next;
+	struct s_store	*store;
+	struct s_coder	*next;
 }   t_coder;
 
 typedef struct s_store
 {
-	t_coder         *coders;
+	struct s_coder	*coders;
 	t_coder			*first;
 	t_dongler		*donglers;
 	pthread_cond_t	queue;
 	pthread_mutex_t	printer;
 	pthread_mutex_t	finish_info;
 	pthread_mutex_t	scheduler;
+	pthread_t		monitor;
 	unsigned char	n_finished;
 	unsigned char	scheduler_type;
 	unsigned char	is_finished;
@@ -68,7 +73,15 @@ typedef struct s_store
 	int     		dongle_cooldown;
 }   t_store;
 
-int	priority(t_coder *c1, t_coder *c2);
+long long	get_time_passed(t_store *store);
+void    	launch_threads(t_store *store);
+void		*monitoring(void *arg);
+void		*coding_loop(void *arg);
+void		add_to_fifo(t_coder *coder);
+void		add_to_priority_queue(t_coder *coder);
+void		drop_donglers(t_coder *coder);
+int			take_dongles(t_coder *coder);
+void		manage_queue(t_coder *coder);
 void		print_log(t_coder *coder, char *msg);
 int			is_sim_finished(t_store *store);
 long long	get_time_in_ms(void);

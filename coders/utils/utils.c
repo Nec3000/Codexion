@@ -9,6 +9,19 @@ void	free_store(t_store *store)
 	free(store);
 }
 
+long long	get_time_passed(t_store *store)
+{
+	return (get_time_in_ms() - store->start_time);
+}
+
+long long	get_time_in_ms(void)
+{
+	struct timeval	t;
+
+	gettimeofday(&t, NULL);
+	return (t.tv_sec * 1000LL + t.tv_usec / 1000);
+}
+
 int	is_sim_finished(t_store *store)
 {
 	int	res;
@@ -17,22 +30,6 @@ int	is_sim_finished(t_store *store)
 	res = store->is_finished;
 	pthread_mutex_unlock(&store->finish_info);
 	return (res);
-}
-
-int	priority(t_coder *c1, t_coder *c2)
-{
-	t_coder	*aux;
-
-	pthread_mutex_lock(&c1->store->scheduler);
-	aux = c1->store->first;
-	while (aux != c1)
-	{
-		if (aux == c2)
-			break;
-		aux = aux->next;
-	}
-	pthread_mutex_unlock(&c2->store->scheduler);
-	return (aux == c1);
 }
 
 void	*ft_calloc(size_t n)
