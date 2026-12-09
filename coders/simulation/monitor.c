@@ -41,7 +41,9 @@ static void	end_sim(t_store *store, int b)
 	store->is_finished = 1;
 	pthread_mutex_unlock(&store->finish_info);
 	pthread_mutex_unlock(&store->printer);
+	pthread_mutex_lock(&store->scheduler);
 	pthread_cond_broadcast(&store->queue);
+	pthread_mutex_unlock(&store->scheduler);
 }
 
 void	*monitoring(void *arg)

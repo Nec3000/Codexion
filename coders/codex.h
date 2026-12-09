@@ -35,6 +35,7 @@ struct	s_store;
 
 typedef struct s_dongler
 {
+	unsigned char	is_active;
 	long long		cooldown;
 	pthread_mutex_t	lock;
 }	t_dongler;

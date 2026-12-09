@@ -1,5 +1,14 @@
 #include "../codex.h"
 
+static void	drop_dongler(t_dongler *dongler, long long curr)
+{
+	pthread_mutex_lock(&dongler->lock);
+	dongler->is_active = 0;
+	if (curr)
+		dongler->cooldown = curr;
+	pthread_mutex_unlock(&dongler->lock);
+}
+
 void	drop_donglers(t_coder *coder)
 {
 	t_dongler	*left;
@@ -11,10 +20,8 @@ void	drop_donglers(t_coder *coder)
 	left = &store->donglers[coder->id - 1];
 	right = &store->donglers[coder->id % store->number_of_coders];
 	curr = get_time_in_ms();
-	left->cooldown = curr;
-	pthread_mutex_unlock(&left->lock);
-	right->cooldown = curr;
-	pthread_mutex_unlock(&right->lock);
+	drop_dongler(left, curr);
+	drop_dongler(right, curr);
 	pthread_mutex_lock(&store->scheduler);
 	pthread_cond_broadcast(&store->queue);
 	pthread_mutex_unlock(&store->scheduler);
@@ -22,11 +29,15 @@ void	drop_donglers(t_coder *coder)
 
 static int	try_dongle(t_dongler *dongler, t_store *store)
 {
+	int	res;
+
 	pthread_mutex_lock(&dongler->lock);
-	if (get_time_in_ms() - dongler->cooldown >= store->dongle_cooldown)
-		return (1);
+	res = !dongler->is_active
+			&& get_time_in_ms() - dongler->cooldown >= store->dongle_cooldown;
+	if (res)
+		dongler->is_active = 1;
 	pthread_mutex_unlock(&dongler->lock);
-	return (0);
+	return (res);
 }
 
 int	take_dongles(t_coder *coder)
@@ -44,7 +55,7 @@ int	take_dongles(t_coder *coder)
 			print_log(coder, DONGLE_LOG);
 			return (1);
 		}
-		pthread_mutex_unlock(&ds[coder->id - 1].lock);
+		drop_dongler(&ds[coder->id - 1], 0);
 	}
 	return (0);
 }

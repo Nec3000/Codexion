@@ -18,6 +18,19 @@ static void	update_last_compile(t_coder *coder)
 	pthread_mutex_unlock(&coder->time_mutex);
 }
 
+void	ft_usleep(long long ms, t_store *store)
+{
+	long long	start;
+
+	start = get_time_in_ms();
+	while (get_time_in_ms() - start < ms)
+	{
+		if (is_sim_finished(store))
+			break ;
+		usleep(500);
+	}
+}
+
 static void	action(t_coder *coder, int action)
 {
 	if (is_sim_finished(coder->store))
@@ -26,19 +39,19 @@ static void	action(t_coder *coder, int action)
 	{
 		update_last_compile(coder);
 		print_log(coder, COMPILE_LOG);
-		usleep(coder->store->time_to_compile * 1000);
+		ft_usleep(coder->store->time_to_compile, coder->store);
 		drop_donglers(coder);
 		update_finished(coder);
 	}
 	if (action == DEBUG)
 	{
 		print_log(coder, DEBUG_LOG);
-		usleep(coder->store->time_to_debug * 1000);
+		ft_usleep(coder->store->time_to_debug, coder->store);
 	}
 	if (action == REFACTOR)
 	{
 		print_log(coder, REFACTOR_LOG);
-		usleep(coder->store->time_to_refactor * 1000);
+		ft_usleep(coder->store->time_to_refactor, coder->store);
 	}
 }
 
