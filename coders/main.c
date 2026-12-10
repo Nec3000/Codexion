@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:21:30 by niesteba          #+#    #+#             */
+/*   Updated: 2026/12/10 12:36:08 by niesteba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codex.h"
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	t_store  *store;
+	t_store	*store;
 	int		status;
 
 	if (ac != 9)

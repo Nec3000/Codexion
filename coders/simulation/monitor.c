@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   monitor.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:23:06 by niesteba          #+#    #+#             */
+/*   Updated: 2026/12/10 12:41:55 by niesteba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../codex.h"
 
 static int	is_completed(t_store *store)
@@ -8,7 +20,6 @@ static int	is_completed(t_store *store)
 	is_completed = store->n_finished == store->number_of_coders;
 	pthread_mutex_unlock(&store->finish_info);
 	return (is_completed);
-
 }
 
 static int	check_burnout(t_store *store)
@@ -48,7 +59,7 @@ static void	end_sim(t_store *store, int b)
 
 void	*monitoring(void *arg)
 {
-	t_store *store;
+	t_store	*store;
 	int		burned;
 
 	store = (t_store *) arg;

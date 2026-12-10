@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:38:56 by niesteba          #+#    #+#             */
+/*   Updated: 2026/12/10 12:39:58 by niesteba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../codex.h"
 
 int	fill_store(t_store *store, int *parsed)
@@ -40,23 +52,24 @@ int	parse(char *arg, int checked)
 	if (checked == 1 && x > MAX_CODERS)
 		return (parse_error(start, EM_MAX_CODERS, checked, EC_MAX_CODERS));
 	if (checked != 7 && x == 0)
-		return (parse_error(start, EM_VALUE_IS_ZERO, checked, EC_VALUE_IS_ZERO));
+		return (
+			parse_error(start, EM_VALUE_IS_ZERO, checked, EC_VALUE_IS_ZERO));
 	return (x);
 }
 
-int check_args(char **av, t_store *store)
+int	check_args(char **av, t_store *store)
 {
-    int checked;
-    int	parsed[7];
+	int	checked;
+	int	parsed[7];
 
-    checked = 1;
-    while(checked < 8)
-    {
-        parsed[checked - 1] = parse(av[checked], checked);
-        if (parsed[checked - 1] < 0)
-            return (parsed[checked - 1] * -1);
-        checked++;
-    }
+	checked = 1;
+	while (checked < 8)
+	{
+		parsed[checked - 1] = parse(av[checked], checked);
+		if (parsed[checked - 1] < 0)
+			return (parsed[checked - 1] * -1);
+		checked++;
+	}
 	if (!strcmp(av[checked], "fifo"))
 		store->scheduler_type = FIFO;
 	else if (!strcmp(av[checked], "edf"))

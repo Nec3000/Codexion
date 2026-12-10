@@ -1,13 +1,25 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codex.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:23:58 by niesteba          #+#    #+#             */
+/*   Updated: 2026/12/10 13:10:41 by niesteba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CODEX_H
 # define CODEX_H
 
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include <unistd.h>
-#include <pthread.h>
-#include <limits.h>
-#include <sys/time.h>
+# include <stdlib.h>
+# include <stdio.h>
+# include <string.h>
+# include <unistd.h>
+# include <pthread.h>
+# include <limits.h>
+# include <sys/time.h>
 
 # define MAX_CODERS 200
 
@@ -40,7 +52,6 @@
 struct	s_coder;
 struct	s_store;
 
-
 typedef struct s_dongler
 {
 	unsigned char	is_active;
@@ -57,7 +68,7 @@ typedef struct s_coder
 	pthread_mutex_t	time_mutex;
 	struct s_store	*store;
 	struct s_coder	*next;
-}   t_coder;
+}	t_coder;
 
 typedef struct s_store
 {
@@ -73,18 +84,21 @@ typedef struct s_store
 	unsigned char	scheduler_type;
 	unsigned char	is_finished;
 	long long		start_time;
-	int     		number_of_coders;
-	int     		time_to_burnout;
-	int     		time_to_compile;
-	int     		time_to_debug;
-	int     		time_to_refactor;
-	int     		number_of_compiles_required;
-	int     		dongle_cooldown;
-}   t_store;
+	int				number_of_coders;
+	int				time_to_burnout;
+	int				time_to_compile;
+	int				time_to_debug;
+	int				time_to_refactor;
+	int				number_of_compiles_required;
+	int				dongle_cooldown;
+}	t_store;
 
-int			amount_err();
+int			priority(t_coder *c1, t_coder *c2);
+int			is_dongle_free(t_dongler *d, t_store *store);
+int			can_compile(t_coder *c);
+int			amount_err(void);
 long long	get_time_passed(t_store *store);
-void    	launch_threads(t_store *store);
+void		launch_threads(t_store *store);
 void		*monitoring(void *arg);
 void		*coding_loop(void *arg);
 void		add_to_fifo(t_coder *coder);

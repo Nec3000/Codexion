@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   dongle_management.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:22:53 by niesteba          #+#    #+#             */
+/*   Updated: 2026/12/10 12:40:44 by niesteba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../codex.h"
 
 static void	drop_dongler(t_dongler *dongler, long long curr)
@@ -32,8 +44,8 @@ static int	try_dongle(t_dongler *dongler, t_store *store)
 	int	res;
 
 	pthread_mutex_lock(&dongler->lock);
-	res = !dongler->is_active
-			&& get_time_in_ms() - dongler->cooldown >= store->dongle_cooldown;
+	res = (!dongler->is_active
+			&& get_time_in_ms() - dongler->cooldown >= store->dongle_cooldown);
 	if (res)
 		dongler->is_active = 1;
 	pthread_mutex_unlock(&dongler->lock);

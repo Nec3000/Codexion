@@ -1,5 +1,16 @@
-#include "../codex.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   edf_access.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:22:56 by niesteba          #+#    #+#             */
+/*   Updated: 2026/12/10 12:41:12 by niesteba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "../codex.h"
 
 static int	check_place(t_coder *aux, t_coder *coder)
 {
@@ -11,7 +22,6 @@ static int	check_place(t_coder *aux, t_coder *coder)
 	pthread_mutex_unlock(&coder->time_mutex);
 	pthread_mutex_unlock(&aux->time_mutex);
 	return (res);
-
 }
 
 void	add_to_priority_queue(t_coder *coder)

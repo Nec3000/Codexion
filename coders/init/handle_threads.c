@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   handle_threads.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:37:31 by niesteba          #+#    #+#             */
+/*   Updated: 2026/12/10 12:38:41 by niesteba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../codex.h"
 
 static void	init_coders(t_store	*store)
@@ -14,6 +26,7 @@ static void	init_coders(t_store	*store)
 		i++;
 	}
 }
+
 static void	init_donglers(t_store *store)
 {
 	int	i;
@@ -22,7 +35,6 @@ static void	init_donglers(t_store *store)
 	while (i < store->number_of_coders)
 	{
 		pthread_mutex_init(&store->donglers[i].lock, NULL);
-		// store->donglers[i].cooldown = store->start_time;
 		i++;
 	}
 }
@@ -37,17 +49,18 @@ static void	join_threads(t_store *store)
 		pthread_join(store->coders[i++].pth_id, NULL);
 }
 
-void    launch_threads(t_store *store)
+void	launch_threads(t_store *store)
 {
-    int i;
+	int	i;
 
-    i = 0;
+	i = 0;
 	init_coders(store);
 	init_donglers(store);
 	pthread_create(&store->monitor, NULL, monitoring, store);
-    while (i < store->number_of_coders)
+	while (i < store->number_of_coders)
 	{
-        pthread_create(&store->coders[i].pth_id, NULL, coding_loop, &store->coders[i]);
+		pthread_create(
+			&store->coders[i].pth_id, NULL, coding_loop, &store->coders[i]);
 		i++;
 	}
 	join_threads(store);

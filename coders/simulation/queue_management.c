@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   queue_management.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:23:09 by niesteba          #+#    #+#             */
+/*   Updated: 2026/12/10 13:09:34 by niesteba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../codex.h"
 
 static void	remove_from_queue(t_coder *coder)
@@ -16,40 +28,6 @@ static void	remove_from_queue(t_coder *coder)
 	coder->next = NULL;
 }
 
-static int	priority(t_coder *c1, t_coder *c2)
-{
-	t_coder	*aux;
-
-	aux = c1->store->first;
-	while (aux != c1)
-	{
-		if (aux == c2)
-			break;
-		aux = aux->next;
-	}
-	return (aux == c1);
-}
-static int	is_dongle_free(t_dongler *d, t_store *store)
-{
-	int	res;
-
-	pthread_mutex_lock(&d->lock);
-	res = !d->is_active
-		&& get_time_in_ms() - d->cooldown >= store->dongle_cooldown;
-	pthread_mutex_unlock(&d->lock);
-	return (res);
-}
-
-static int	can_compile(t_coder *c)
-{
-	t_dongler		*ds;
-	unsigned char	n;
-
-	n = c->store->number_of_coders;
-	ds = c->store->donglers;
-	return (is_dongle_free(&ds[c->id - 1], c->store)
-		&& is_dongle_free(&ds[c->id % n], c->store));
-}
 static int	check_turn(t_coder *coder)
 {
 	t_coder			*left;
@@ -94,7 +72,7 @@ void	manage_queue(t_coder *coder)
 	while (!is_sim_finished(coder->store))
 	{
 		if (check_turn(coder) && take_dongles(coder))
-			break;
+			break ;
 		wait_queue(coder->store);
 	}
 	remove_from_queue(coder);

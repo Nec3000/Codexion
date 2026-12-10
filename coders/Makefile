@@ -14,7 +14,8 @@ SRCS		= main.c \
 			  simulation/queue_management.c \
 			  utils/errors.c \
 			  utils/utils.c \
-			  utils/printer.c
+			  utils/printer.c \
+			  simulation/queue_utils.c
 
 
 
