@@ -21,7 +21,7 @@
 # define DEBUG_LOG "%lld %hhu is debugging\n"
 # define REFACTOR_LOG "%lld %hhu is refactoring\n"
 # define DONGLE_LOG "%lld %hhu has taken a dongle\n"
-# define BURNOUT_LOG "%lld %hhu has burned out\n"
+# define BURNOUT_LOG "%lld %hhu burned out\n"
 
 # define EC_INCORRECT_AMOUNT_ARGS 1
 # define EC_MEM_RES_ERR 2

@@ -33,7 +33,7 @@ int check_args(char **av, t_store *store)
 		if (checked == 1 && parsed[0] >= MAX_CODERS)
 			return (print_max_coders_err(parsed[0]));
         if (parsed[checked - 1] <= 0)
-            return (print_parse_err(av, checked), 0);
+            return (print_parse_err(av, checked));
         checked++;
     }
 	if (!strcmp(av[checked], "fifo"))
