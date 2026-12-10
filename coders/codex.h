@@ -6,6 +6,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <pthread.h>
+#include <limits.h>
 #include <sys/time.h>
 
 # define MAX_CODERS 200
@@ -23,11 +24,18 @@
 # define DONGLE_LOG "%lld %hhu has taken a dongle\n"
 # define BURNOUT_LOG "%lld %hhu burned out\n"
 
+# define EM_NOT_NUMBER "ERROR. Parameter %d: got %s, not numeric"
+# define EM_INT_MAX "ERROR. Parameter %d: got %s, value too high"
+# define EM_MAX_CODERS "ERROR. Parameter %d: number of coders is %s, max is 200"
+# define EM_VALUE_IS_ZERO "ERROR. Paramter %d: got %s, only cooldown can be 0"
+
 # define EC_INCORRECT_AMOUNT_ARGS 1
-# define EC_MEM_RES_ERR 2
-# define EC_PARSE 3
-# define EC_TOO_MANY_CODERS 4
-# define EC_INVALID_SCHEDULER 5
+# define EC_MEM_RES 2
+# define EC_NOT_NUMBER 3
+# define EC_INT_MAX 4
+# define EC_MAX_CODERS 5
+# define EC_VALUE_IS_ZERO 6
+# define EC_INVALID_SCHEDULER 7
 
 struct	s_coder;
 struct	s_store;
@@ -74,6 +82,7 @@ typedef struct s_store
 	int     		dongle_cooldown;
 }   t_store;
 
+int			amount_err();
 long long	get_time_passed(t_store *store);
 void    	launch_threads(t_store *store);
 void		*monitoring(void *arg);
@@ -89,7 +98,6 @@ long long	get_time_in_ms(void);
 void		free_store(t_store *store);
 int			check_args(char **av, t_store *store);
 void		*ft_calloc(size_t n);
-int			print_parse_err();
-int			print_max_coders_err(int n);
-int			print_scheduler_err(char *s);
+int			parse_error(char *arg, char *msg, int checked, int err_code);
+int			scheduler_err(char *s);
 #endif

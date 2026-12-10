@@ -5,7 +5,7 @@ int	fill_store(t_store *store, int *parsed)
 	store->coders = ft_calloc(parsed[0] * sizeof(t_coder));
 	store->donglers = ft_calloc(parsed[0] * sizeof(t_dongler));
 	if (!store->donglers || !store->coders)
-		return (free_store(store), EC_MEM_RES_ERR);
+		return (free_store(store), EC_MEM_RES);
 	store->number_of_coders = parsed[0];
 	store->time_to_burnout = parsed[1];
 	store->time_to_compile = parsed[2];
@@ -21,6 +21,29 @@ int	fill_store(t_store *store, int *parsed)
 	return (0);
 }
 
+int	parse(char *arg, int checked)
+{
+	long	x;
+	char	*start;
+
+	start = arg;
+	x = 0;
+	while (*arg)
+	{
+		if (*arg < '0' || *arg > '9')
+			return (parse_error(start, EM_NOT_NUMBER, checked, EC_NOT_NUMBER));
+		x = x * 10 + (*arg - '0');
+		if (x > INT_MAX)
+			return (parse_error(start, EM_INT_MAX, checked, EC_INT_MAX));
+		arg++;
+	}
+	if (checked == 1 && x > MAX_CODERS)
+		return (parse_error(start, EM_MAX_CODERS, checked, EC_MAX_CODERS));
+	if (checked != 7 && x == 0)
+		return (parse_error(start, EM_VALUE_IS_ZERO, checked, EC_VALUE_IS_ZERO));
+	return (x);
+}
+
 int check_args(char **av, t_store *store)
 {
     int checked;
@@ -29,11 +52,9 @@ int check_args(char **av, t_store *store)
     checked = 1;
     while(checked < 8)
     {
-        parsed[checked - 1] = atoi(av[checked]);
-		if (checked == 1 && parsed[0] >= MAX_CODERS)
-			return (print_max_coders_err(parsed[0]));
-        if (parsed[checked - 1] <= 0)
-            return (print_parse_err(av, checked));
+        parsed[checked - 1] = parse(av[checked], checked);
+        if (parsed[checked - 1] < 0)
+            return (parsed[checked - 1] * -1);
         checked++;
     }
 	if (!strcmp(av[checked], "fifo"))
@@ -41,6 +62,6 @@ int check_args(char **av, t_store *store)
 	else if (!strcmp(av[checked], "edf"))
 		store->scheduler_type = EDF;
 	else
-		return (print_scheduler_err(av[checked]));
+		return (scheduler_err(av[checked]));
 	return (fill_store(store, parsed));
 }

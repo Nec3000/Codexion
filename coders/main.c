@@ -6,10 +6,10 @@ int main(int ac, char **av)
 	int		status;
 
 	if (ac != 9)
-		return (print_parse_err());
+		return (amount_err());
 	store = ft_calloc(sizeof(t_store));
 	if (!store)
-		return (EC_MEM_RES_ERR);
+		return (EC_MEM_RES);
 	status = check_args(av, store);
 	if (status)
 		return (free(store), status);
