@@ -1,7 +1,7 @@
 NAME        = codexion
 
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror -g
+CFLAGS      = -Wall -Wextra -Werror -pthread
 
 SRCS		= main.c \
 			  init/parse.c \

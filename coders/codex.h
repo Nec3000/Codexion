@@ -6,7 +6,7 @@
 /*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:23:58 by niesteba          #+#    #+#             */
-/*   Updated: 2026/12/10 13:10:41 by niesteba         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:46:44 by niesteba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ void		add_to_priority_queue(t_coder *coder);
 void		drop_donglers(t_coder *coder);
 int			take_dongles(t_coder *coder);
 void		manage_queue(t_coder *coder);
-void		print_log(t_coder *coder, char *msg);
+void		print_log(t_coder *coder, char *msg, int is_compile);
 int			is_sim_finished(t_store *store);
 long long	get_time_in_ms(void);
 void		free_store(t_store *store);

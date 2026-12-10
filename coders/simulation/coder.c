@@ -6,7 +6,7 @@
 /*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:22:08 by niesteba          #+#    #+#             */
-/*   Updated: 2026/12/10 12:25:32 by niesteba         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:36:34 by niesteba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,19 +50,19 @@ static void	action(t_coder *coder, int action)
 	if (action == COMPILE)
 	{
 		update_last_compile(coder);
-		print_log(coder, COMPILE_LOG);
+		print_log(coder, COMPILE_LOG, 1);
 		ft_usleep(coder->store->time_to_compile, coder->store);
 		drop_donglers(coder);
 		update_finished(coder);
 	}
 	if (action == DEBUG)
 	{
-		print_log(coder, DEBUG_LOG);
+		print_log(coder, DEBUG_LOG, 0);
 		ft_usleep(coder->store->time_to_debug, coder->store);
 	}
 	if (action == REFACTOR)
 	{
-		print_log(coder, REFACTOR_LOG);
+		print_log(coder, REFACTOR_LOG, 0);
 		ft_usleep(coder->store->time_to_refactor, coder->store);
 	}
 }

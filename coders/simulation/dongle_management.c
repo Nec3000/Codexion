@@ -6,7 +6,7 @@
 /*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:22:53 by niesteba          #+#    #+#             */
-/*   Updated: 2026/12/10 12:40:44 by niesteba         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:38:52 by niesteba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,11 +62,7 @@ int	take_dongles(t_coder *coder)
 	if (try_dongle(&ds[(coder->id - 1)], coder->store))
 	{
 		if (n != 1 && try_dongle(&ds[(coder->id) % n], coder->store))
-		{
-			print_log(coder, DONGLE_LOG);
-			print_log(coder, DONGLE_LOG);
 			return (1);
-		}
 		drop_dongler(&ds[coder->id - 1], 0);
 	}
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: niesteba <niesteba@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:37:31 by niesteba          #+#    #+#             */
-/*   Updated: 2026/12/10 12:38:41 by niesteba         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:40:10 by niesteba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,7 @@ static void	init_donglers(t_store *store)
 
 	i = 0;
 	while (i < store->number_of_coders)
-	{
-		pthread_mutex_init(&store->donglers[i].lock, NULL);
-		i++;
-	}
+		pthread_mutex_init(&store->donglers[i++].lock, NULL);
 }
 
 static void	join_threads(t_store *store)
@@ -47,6 +44,22 @@ static void	join_threads(t_store *store)
 	pthread_join(store->monitor, NULL);
 	while (i < store->number_of_coders)
 		pthread_join(store->coders[i++].pth_id, NULL);
+}
+
+void	destroy_all(t_store *store)
+{
+	int	i;
+
+	i = 0;
+	while (i < store->number_of_coders)
+		pthread_mutex_destroy(&store->coders[i++].time_mutex);
+	i = 0;
+	while (i < store->number_of_coders)
+		pthread_mutex_destroy(&store->donglers[i].lock);
+	pthread_mutex_destroy(&store->printer);
+	pthread_mutex_destroy(&store->scheduler);
+	pthread_mutex_destroy(&store->finish_info);
+	pthread_cond_destroy(&store->queue);
 }
 
 void	launch_threads(t_store *store)
@@ -64,4 +77,5 @@ void	launch_threads(t_store *store)
 		i++;
 	}
 	join_threads(store);
+	
 }
