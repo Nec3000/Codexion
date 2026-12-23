@@ -15,8 +15,8 @@
 int	fill_store(t_store *store, int *parsed)
 {
 	store->coders = ft_calloc(parsed[0] * sizeof(t_coder));
-	store->donglers = ft_calloc(parsed[0] * sizeof(t_dongler));
-	if (!store->donglers || !store->coders)
+	store->dongles = ft_calloc(parsed[0] * sizeof(t_dongle));
+	if (!store->dongles || !store->coders)
 		return (free_store(store), EC_MEM_RES);
 	store->number_of_coders = parsed[0];
 	store->time_to_burnout = parsed[1];

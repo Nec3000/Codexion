@@ -26,7 +26,7 @@ int	priority(t_coder *c1, t_coder *c2)
 	return (aux == c1);
 }
 
-int	is_dongle_free(t_dongler *d, t_store *store)
+int	is_dongle_free(t_dongle *d, t_store *store)
 {
 	int	res;
 
@@ -39,11 +39,11 @@ int	is_dongle_free(t_dongler *d, t_store *store)
 
 int	can_compile(t_coder *c)
 {
-	t_dongler		*ds;
+	t_dongle		*ds;
 	unsigned char	n;
 
 	n = c->store->number_of_coders;
-	ds = c->store->donglers;
+	ds = c->store->dongles;
 	return (is_dongle_free(&ds[c->id - 1], c->store)
 		&& is_dongle_free(&ds[c->id % n], c->store));
 }

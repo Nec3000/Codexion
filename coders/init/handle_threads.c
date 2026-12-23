@@ -27,13 +27,13 @@ static void	init_coders(t_store	*store)
 	}
 }
 
-static void	init_donglers(t_store *store)
+static void	init_dongles(t_store *store)
 {
 	int	i;
 
 	i = 0;
 	while (i < store->number_of_coders)
-		pthread_mutex_init(&store->donglers[i++].lock, NULL);
+		pthread_mutex_init(&store->dongles[i++].lock, NULL);
 }
 
 static void	join_threads(t_store *store)
@@ -55,7 +55,7 @@ void	destroy_all(t_store *store)
 		pthread_mutex_destroy(&store->coders[i++].time_mutex);
 	i = 0;
 	while (i < store->number_of_coders)
-		pthread_mutex_destroy(&store->donglers[i].lock);
+		pthread_mutex_destroy(&store->dongles[i].lock);
 	pthread_mutex_destroy(&store->printer);
 	pthread_mutex_destroy(&store->scheduler);
 	pthread_mutex_destroy(&store->finish_info);
@@ -68,7 +68,7 @@ void	launch_threads(t_store *store)
 
 	i = 0;
 	init_coders(store);
-	init_donglers(store);
+	init_dongles(store);
 	pthread_create(&store->monitor, NULL, monitoring, store);
 	while (i < store->number_of_coders)
 	{

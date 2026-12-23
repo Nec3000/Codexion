@@ -52,7 +52,7 @@ static void	action(t_coder *coder, int action)
 		update_last_compile(coder);
 		print_log(coder, COMPILE_LOG, 1);
 		ft_usleep(coder->store->time_to_compile, coder->store);
-		drop_donglers(coder);
+		drop_dongles(coder);
 		update_finished(coder);
 	}
 	if (action == DEBUG)

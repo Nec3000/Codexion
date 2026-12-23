@@ -52,12 +52,12 @@
 struct	s_coder;
 struct	s_store;
 
-typedef struct s_dongler
+typedef struct s_dongle
 {
 	unsigned char	is_active;
 	long long		cooldown;
 	pthread_mutex_t	lock;
-}	t_dongler;
+}	t_dongle;
 //Note: max id is 200, so a u-char is enough
 typedef struct s_coder
 {
@@ -74,7 +74,7 @@ typedef struct s_store
 {
 	struct s_coder	*coders;
 	t_coder			*first;
-	t_dongler		*donglers;
+	t_dongle		*dongles;
 	pthread_cond_t	queue;
 	pthread_mutex_t	printer;
 	pthread_mutex_t	finish_info;
@@ -94,7 +94,7 @@ typedef struct s_store
 }	t_store;
 
 int			priority(t_coder *c1, t_coder *c2);
-int			is_dongle_free(t_dongler *d, t_store *store);
+int			is_dongle_free(t_dongle *d, t_store *store);
 int			can_compile(t_coder *c);
 int			amount_err(void);
 long long	get_time_passed(t_store *store);
@@ -103,7 +103,7 @@ void		*monitoring(void *arg);
 void		*coding_loop(void *arg);
 void		add_to_fifo(t_coder *coder);
 void		add_to_priority_queue(t_coder *coder);
-void		drop_donglers(t_coder *coder);
+void		drop_dongles(t_coder *coder);
 int			take_dongles(t_coder *coder);
 void		manage_queue(t_coder *coder);
 void		print_log(t_coder *coder, char *msg, int is_compile);

@@ -16,8 +16,8 @@ void	free_store(t_store *store)
 {
 	if (store->coders)
 		free(store->coders);
-	if (store->donglers)
-		free(store->donglers);
+	if (store->dongles)
+		free(store->dongles);
 	free(store);
 }
 
